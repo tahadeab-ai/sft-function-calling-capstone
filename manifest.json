@@ -1,0 +1,24 @@
+{
+  "project": "sft-function-calling-capstone",
+  "track": "Track 1 - Fine-Tuning (AI Engineering Workflow v2.0 Lean)",
+  "author": "Taha Dhiab",
+  "kaggle_kernel": "tahadhiab/sft-function-calling-capstone",
+  "kaggle_kernel_version": 5,
+  "hf_model_id": "unsloth/Llama-3.2-3B-bnb-4bit",
+  "hf_model_revision": "cd129a0e0b128fe4fb01e1bdca5e9af6a0c9a5d6",
+  "dataset_id": "glaiveai/glaive-function-calling-v2",
+  "dataset_revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+  "hf_adapter_repo": "tahadhiab/llama-3.2-3b-sft-function-calling-qlora",
+  "hf_upload_status": "uploaded to https://huggingface.co/tahadhiab/llama-3.2-3b-sft-function-calling-qlora",
+  "splits": {
+    "train": 3000,
+    "validation": 300,
+    "test": 300
+  },
+  "metrics_file": "metrics.json",
+  "report_file": "Report.md",
+  "notebook_file": "SFT_Capstone_Function_Calling.ipynb",
+  "selected_adapter": "r=16 (alpha=32)",
+  "seed": 42,
+  "gpu": "Tesla T4 (14.562 GiB)"
+}

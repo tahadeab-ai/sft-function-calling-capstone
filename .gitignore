@@ -1,0 +1,10 @@
+*.safetensors
+*.zip
+lora_adapter/
+kaggle_output_*/
+kaggle_output/
+kaggle_push/
+build_notebook.py
+hf_model_card.md
+__pycache__/
+.ipynb_checkpoints/

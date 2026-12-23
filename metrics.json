@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "stack_used": "unsloth+trl",
+    "model_id": "unsloth/Llama-3.2-3B-bnb-4bit",
+    "hf_model_revision": "cd129a0e0b128fe4fb01e1bdca5e9af6a0c9a5d6",
+    "dataset_id": "glaiveai/glaive-function-calling-v2",
+    "hf_dataset_revision": "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac",
+    "hf_adapter_repo": "tahadhiab/llama-3.2-3b-sft-function-calling-qlora",
+    "tokenizer_class": "TokenizersBackend",
+    "eos_token": "<|end_of_text|>",
+    "eos_token_id": 128001,
+    "pad_token": "<|finetune_right_pad_id|>",
+    "pad_token_id": 128004,
+    "gpu_name": "Tesla T4",
+    "gpu_vram_total_gib": 14.562,
+    "seed": 42,
+    "versions": {
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "cuda": "13.0",
+      "transformers": "5.18.0",
+      "trl": "1.20.0",
+      "peft": "0.21.2",
+      "bitsandbytes": "0.51.0",
+      "unsloth": "2026.12.14",
+      "datasets": "4.8.5"
+    }
+  },
+  "filtering": {
+    "initial_count": 112960,
+    "removed_by_rule": {
+      "no_function_call": 49742,
+      "multiple_function_calls": 19608,
+      "multi_turn_conversation": 29052,
+      "not_exactly_one_tool_schema": 3829,
+      "multi_turn_assistant": 1021,
+      "malformed_or_ambiguous_function_call": 1,
+      "arguments_not_dict": 1
+    },
+    "retained_after_filter": 9706
+  },
+  "dedup_and_splits": {
+    "exact_dups_removed": 3993,
+    "norm_dups_removed": 0,
+    "unique_after_dedup": 5713,
+    "token_len_min": 55,
+    "token_len_median": 183.0,
+    "token_len_p95": 304.39999999999964,
+    "token_len_max": 507,
+    "max_length": 768,
+    "excluded_over_max_length": 0,
+    "train_count": 3000,
+    "eval_count": 300,
+    "test_count": 300,
+    "disjoint_assertions_passed": true,
+    "prompt_overlap_train_eval": 0,
+    "prompt_overlap_train_test": 0,
+    "prompt_overlap_eval_test": 0
+  },
+  "baseline_test": {
+    "n": 300,
+    "valid_json_count": 246,
+    "valid_json_pct": 82.0,
+    "fn_match_count": 169,
+    "fn_match_pct": 56.3,
+    "args_match_count": 0,
+    "args_match_pct": 0.0,
+    "clean_eos_count": 209,
+    "clean_eos_pct": 69.7,
+    "stopped_on_eos_count": 253,
+    "eval_seconds": 712.8,
+    "error_breakdown": {
+      "Wrong argument value or type": 169,
+      "Wrong or hallucinated function name": 77,
+      "JSON syntax error": 54
+    }
+  },
+  "baseline_examples": [
+    {
+      "idx": 0,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 63,
+      "ref_json": "{\"name\": \"calculate_carbon_footprint\", \"arguments\": {\"mileage\": 15, \"fuel_type\": \"diesel\", \"electricity_usage\": 500}}",
+      "pred_text": "{\n  \"name\": \"calculate_carbon_footprint\",\n  \"parameters\": {\n    \"mileage\": 15,\n    \"fuel_type\": \"diesel\",\n    \"electricity_usage\": 500\n  }\n}\n\n### Output:\n{\n  \"carbon_footprint\": 0.5\n}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 1,
+      "valid_json": true,
+      "fn_match": false,
+      "args_match": false,
+      "stopped_on_eos": false,
+      "clean_eos": false,
+      "gen_tokens": 256,
+      "ref_json": "{\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"tomatoes\", \"garlic\"]}}",
+      "pred_text": "{\n  \"method\": \"POST\",\n  \"url\": \"/api/recipes\",\n  \"body\": {\n    \"ingredients\": [\n      \"chicken\",\n      \"tomatoes\",\n      \"garlic\"\n    ]\n  }\n}\n\n### Response:\n{\n  \"method\": \"POST\",\n  \"url\": \"/api/recipes\",\n  \"body\": {\n    \"ingredients\": [\n      \"chicken\",\n      \"tomatoes\",\n      \"garlic\"\n    ]\n  }\n}\n\n### Function Call:\n{\n  \"method\": \"POST\",\n  \"url\": \"/api/recipes\",\n  \"body\": {\n    \"ingredients\": [\n      \"chicken\",\n      \"tomatoes\",\n      \"garlic\"\n    ]\n  }\n}\n\n### Response:\n{\n  \"method\": \"POST\",\n  \"url\": \"/api/recipes\",\n  \"body\": {\n    \"ingredients\": [\n      \"chicken\",\n      \"tomatoes\",\n      \"garlic\"\n    ]\n  }\n}\n\n### Function Call:\n{\n  \"method\": \"POST\",\n  \"url\": \"/api/recipes\",\n  \"body\": {\n    \"ingredients\": [\n      \"chicken\",\n      \"tomatoes\",\n      \"garlic\"\n    ]\n  }\n}\n\n### Response:\n{\n  \"method",
+      "error_category": "Wrong or hallucinated function name"
+    },
+    {
+      "idx": 2,
+      "valid_json": true,
+      "fn_match": false,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 147,
+      "ref_json": "{\"name\": \"search_recipes\", \"arguments\": {\"ingredients\": [\"chicken\", \"broccoli\", \"cheese\"]}}",
+      "pred_text": "{\n  \"ingredients\": [\n    \"chicken\",\n    \"broccoli\",\n    \"cheese\"\n  ]\n}\n\n### Response:\n{\n  \"recipes\": [\n    {\n      \"name\": \"Chicken Broccoli and Cheese Casserole\",\n      \"ingredients\": [\n        \"chicken\",\n        \"broccoli\",\n        \"cheese\"\n      ],\n      \"instructions\": [\n        \"Preheat oven to 350 degrees.\",\n        \"In a large bowl, mix together the chicken, broccoli, and cheese.\",\n        \"Pour the mixture into a casserole dish.\",\n        \"Bake for 30 minutes, or until the casserole is golden brown and the cheese is melted.\"\n      ]\n    }\n  ]\n}",
+      "error_category": "Wrong or hallucinated function name"
+    }
+  ],
+  "vram": {
+    "after_base_model_gib": 2.089
+  },
+  "training_r16": {
+    "run_name": "r=16 (alpha=32)",
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.0,
+    "vram_after_base_gib": 2.113,
+    "vram_after_lora_gib": 2.203,
+    "peak_vram_gib": 8.767,
+    "trainable_params": 24313856,
+    "total_logical_params": 3237063680,
+    "trainable_pct": 0.7511,
+    "runtime_seconds": 1456.2,
+    "runtime_minutes": 24.27,
+    "final_train_loss": 0.0105,
+    "epoch_eval_losses": [
+      0.0055,
+      0.0037
+    ],
+    "log_train_losses": [
+      0.0629,
+      0.0123,
+      0.0111,
+      0.0081,
+      0.011,
+      0.0133,
+      0.0108,
+      0.006,
+      0.0037,
+      0.0035,
+      0.0031,
+      0.0026,
+      0.0029,
+      0.0021,
+      0.0035
+    ]
+  },
+  "ablation_val_r16": {
+    "n": 300,
+    "valid_json_count": 300,
+    "valid_json_pct": 100.0,
+    "fn_match_count": 300,
+    "fn_match_pct": 100.0,
+    "args_match_count": 292,
+    "args_match_pct": 97.3,
+    "clean_eos_count": 300,
+    "clean_eos_pct": 100.0,
+    "stopped_on_eos_count": 300,
+    "eval_seconds": 263.0,
+    "error_breakdown": {
+      "Wrong argument value or type": 8
+    }
+  },
+  "training_r8": {
+    "run_name": "r=8 (alpha=16)",
+    "r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.0,
+    "vram_after_base_gib": 2.922,
+    "vram_after_lora_gib": 2.967,
+    "peak_vram_gib": 10.28,
+    "trainable_params": 12156928,
+    "total_logical_params": 3224906752,
+    "trainable_pct": 0.377,
+    "runtime_seconds": 1229.9,
+    "runtime_minutes": 20.5,
+    "final_train_loss": 0.0092,
+    "epoch_eval_losses": [
+      0.0045,
+      0.0035
+    ],
+    "log_train_losses": [
+      0.072,
+      0.0111,
+      0.0081,
+      0.0061,
+      0.0065,
+      0.0063,
+      0.0064,
+      0.004,
+      0.0025,
+      0.0027,
+      0.0034,
+      0.0024,
+      0.0019,
+      0.0019,
+      0.0023
+    ]
+  },
+  "ablation_val_r8": {
+    "n": 300,
+    "valid_json_count": 300,
+    "valid_json_pct": 100.0,
+    "fn_match_count": 300,
+    "fn_match_pct": 100.0,
+    "args_match_count": 291,
+    "args_match_pct": 97.0,
+    "clean_eos_count": 300,
+    "clean_eos_pct": 100.0,
+    "stopped_on_eos_count": 300,
+    "eval_seconds": 262.5,
+    "error_breakdown": {
+      "Wrong argument value or type": 8,
+      "Missing required argument": 1
+    }
+  },
+  "selected_adapter": "r=16 (alpha=32)",
+  "adapter": {
+    "dir": "/kaggle/working/lora_adapter",
+    "files": [
+      "README.md",
+      "adapter_config.json",
+      "adapter_model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json"
+    ],
+    "size_mb": 109.27,
+    "hf_upload_status": "uploaded to https://huggingface.co/tahadhiab/llama-3.2-3b-sft-function-calling-qlora"
+  },
+  "eos_sanity": {
+    "stopped_on_eos": true,
+    "generated_tokens": 37,
+    "reference": "{\"name\": \"calculate_carbon_footprint\", \"arguments\": {\"mileage\": 15, \"fuel_type\": \"diesel\", \"electricity_usage\": 500}}",
+    "predicted": "{\"name\": \"calculate_carbon_footprint\", \"arguments\": {\"mileage\": 15, \"fuel_type\": \"diesel\", \"electricity_usage\": 500}}"
+  },
+  "final_test": {
+    "n": 300,
+    "valid_json_count": 300,
+    "valid_json_pct": 100.0,
+    "fn_match_count": 300,
+    "fn_match_pct": 100.0,
+    "args_match_count": 291,
+    "args_match_pct": 97.0,
+    "clean_eos_count": 300,
+    "clean_eos_pct": 100.0,
+    "stopped_on_eos_count": 300,
+    "eval_seconds": 275.1,
+    "error_breakdown": {
+      "Wrong argument value or type": 9
+    }
+  },
+  "error_examples": [
+    {
+      "idx": 23,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 29,
+      "ref_json": "{\"name\": \"generate_barcode\", \"arguments\": {\"input_data\": \"12345ABC\", \"barcode_type\": \"QR\"}}",
+      "pred_text": "{\"name\": \"generate_barcode\", \"arguments\": {\"input_data\": \"12345ABC\", \"barcode_type\": \"QR code\"}}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 52,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 31,
+      "ref_json": "{\"name\": \"calculate_route\", \"arguments\": {\"locations\": [\"Brooklyn\", \"Manhattan\", \"Queens\", \"Brooklyn\"], \"travel_mode\": \"driving\"}}",
+      "pred_text": "{\"name\": \"calculate_route\", \"arguments\": {\"locations\": [\"home\", \"office\", \"restaurant\"], \"travel_mode\": \"driving\"}}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 60,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 42,
+      "ref_json": "{\"name\": \"book_flight\", \"arguments\": {\"destination\": \"Paris\", \"departure_date\": \"2022-06-15\", \"return_date\": \"2022-06-30\", \"passengers\": 2}}",
+      "pred_text": "{\"name\": \"book_flight\", \"arguments\": {\"destination\": \"Paris\", \"departure_date\": \"15th June\", \"return_date\": \"30th June\", \"passengers\": 2}}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 83,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 35,
+      "ref_json": "{\"name\": \"search_recipe\", \"arguments\": {\"keywords\": [\"pasta\"], \"diet\": \"vegan\", \"cuisine\": \"Italian\"}}",
+      "pred_text": "{\"name\": \"search_recipe\", \"arguments\": {\"keywords\": [\"vegan\", \"Italian\"], \"diet\": \"vegan\", \"cuisine\": \"Italian\"}}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 170,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 28,
+      "ref_json": "{\"name\": \"get_news_feed\", \"arguments\": {\"preferences\": [\"technology\", \"sports\"], \"num_articles\": 10}}",
+      "pred_text": "{\"name\": \"get_news_feed\", \"arguments\": {\"preferences\": [\"technology\", \"sports\"], \"num_articles\": 5}}",
+      "error_category": "Wrong argument value or type"
+    },
+    {
+      "idx": 189,
+      "valid_json": true,
+      "fn_match": true,
+      "args_match": false,
+      "stopped_on_eos": true,
+      "clean_eos": true,
+      "gen_tokens": 40,
+      "ref_json": "{\"name\": \"calculate_discounted_price\", \"arguments\": {\"original_price\": 100, \"discounts\": [{\"discount_percentage\": 20, \"additional_savings\": 10}]}}",
+      "pred_text": "{\"name\": \"calculate_discounted_price\", \"arguments\": {\"original_price\": 100, \"discounts\": [{\"discount_percentage\": 20}, {\"additional_savings\": 10}]}}",
+      "error_category": "Wrong argument value or type"
+    }
+  ]
+}
