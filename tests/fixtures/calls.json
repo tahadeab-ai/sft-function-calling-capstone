@@ -1,0 +1,11 @@
+{
+  "reference": {"name":"weather","arguments":{"city":"Sanaa","days":2}},
+  "cases": [
+    ["reordered", "{\"name\":\"weather\",\"arguments\":{\"days\":2,\"city\":\"Sanaa\"}}", true, "OK"],
+    ["encoded", "{\"name\":\"weather\",\"arguments\":\"{\\\"city\\\":\\\"Sanaa\\\",\\\"days\\\":2}\"}", true, "OK"],
+    ["truncated", "{\"name\":\"weather\",", false, "JSON syntax error"],
+    ["bad arguments", "{\"name\":\"weather\",\"arguments\":\"{\"}", false, "JSON syntax error"],
+    ["unseen tool", "{\"name\":\"forecast\",\"arguments\":{\"days\":2,\"city\":\"Sanaa\"}}", false, "Wrong or hallucinated function name"],
+    ["wrong type", "{\"name\":\"weather\",\"arguments\":{\"days\":\"2\",\"city\":\"Sanaa\"}}", false, "Wrong argument value or type"]
+  ]
+}
