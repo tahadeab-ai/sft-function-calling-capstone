@@ -27,3 +27,8 @@ End-to-end **QLoRA Supervised Fine-Tuning (SFT)** turning a Base Model (`unsloth
 - `metrics.json` — Real GPU telemetry, filtering funnel, splits, ablation, and test evaluation results
 - `manifest.json` — Reproducibility manifest with model/dataset revision SHAs
 - `lora_adapter/` — Winning QLoRA adapter weights (`109.27 MB`, also hosted on Hugging Face Hub)
+
+## License
+
+- **Training and evaluation code** is licensed under Apache-2.0.
+- **Model weights and QLoRA adapters** are governed by the Llama 3.2 Community License because they derive from Meta’s Llama 3.2 Base model.
