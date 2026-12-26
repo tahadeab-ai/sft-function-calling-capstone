@@ -31,7 +31,7 @@ def scoring():
 
 @pytest.mark.parametrize("label,text,match,error", FIXTURE["cases"])
 def test_prediction(scoring, label, text, match, error):
-    env = dict(json=json, ref_obj=FIXTURE["reference"], gen_text=text, stopped_on_eos=True)
-    exec(scoring, env)
+    env = {"json": json, "ref_obj": FIXTURE["reference"], "gen_text": text, "stopped_on_eos": True}
+    exec(scoring, env)  # noqa: S102 - fixed repository code only, never fixture text
     assert env["args_match"] is match, label
     assert env["err_cat"] == error, label
